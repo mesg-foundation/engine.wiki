@@ -1,6 +1,6 @@
 Welcome to the core wiki!
 
-[DEV]:
-- Build from sources
-- Test
-- Debug
+## DEV
+- [Build from sources](Build-from-sources)
+- [Test](Test)
+- [Debug](Debug)
