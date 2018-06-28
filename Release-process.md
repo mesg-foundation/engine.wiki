@@ -4,3 +4,4 @@
 - Wait CI to finish
 - Merge the pull request in the `master` branch
 - Tag the `master` with the new version in the `CHANGELOG.md` file
+- When the new binaries are uploaded to GitHub, update the release not with the Changelog of this version
