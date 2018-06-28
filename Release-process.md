@@ -1,5 +1,6 @@
 - Pull request with the new version and the update of the `CHANGELOG.md` to the dev
-- Merge the pull request request in the dev branch
-- Merge the dev to the master
-- Tag the master based on the new version in the `CHANGELOG.md` file
-- Push the master and push the tags `git push --tags`
+- Merge the pull request request in the `dev` branch
+- Wait for CI to finish with the `dev` branch
+- Merge the `dev` to the `master`
+- Tag the `master` based on the new version in the `CHANGELOG.md` file
+- Push the `master` and push the tags `git push --tags`
