@@ -9,7 +9,7 @@ We are based in the beautiful city of Chiang Mai, Thailand. We would love to wor
 ## Your Role
 - You’ll be the 3rd full-time developer on a very exciting project that you will actively help build 
 - Work closely with the two founders to create the decentralized MESG Network
-- Responsibility
+- Able to take responsibility and initiative 
 - Architecture design
 - Implement and test the different features of MESG
 - Contribute valuable feedback and insight
