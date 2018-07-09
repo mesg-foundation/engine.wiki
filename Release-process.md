@@ -1,7 +1,7 @@
-- Create a pull request with the new version and the update of the `CHANGELOG.md` to the `dev`
-- Merge the pull request request in the `dev` branch
+- Create a pull request with the new version and the update the `CHANGELOG.md` to `dev`
+- Merge the pull requests in the `dev` branch
 - Create a pull request from `dev` to `master`
-- Wait CI to finish
+- Wait for CI to finish
 - Merge the pull request in the `master` branch
 - Tag the `master` with the new version in the `CHANGELOG.md` file
-- When the new binaries are uploaded to GitHub, update the release not with the Changelog of this version
+- When the new binaries are uploaded to GitHub, update the release without the Changelog of this version
