@@ -2,7 +2,7 @@
 
 The purpose of this exercise is for us to get a sense of how you would approach designing and implementing a simple MESG Service before we get you in for an interview. We’ve tried to avoid tricky algorithmic tests in favor of something that shows how you would organize a codebase and solve problems.
 
-There is no time limit, but we expect most applicants to spend roughly 1-2 hours working on the test. Once complete, please share your GitHub repository.
+There is no time limit, but we expect most applicants to spend roughly 2-3 hours working on the test. Once complete, please share your GitHub repository.
 
 Feel free to explore the documentation of MESG and get inspiration from existing repositories.
 
