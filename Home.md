@@ -3,6 +3,7 @@ Welcome to the core wiki!
 ## [JOBS](Jobs)
 
 ## Developing the Core
+- [Guidelines](https://github.com/golang/go/wiki/CodeReviewComments)
 - [Build from sources](Build-from-sources)
 - [Test](Test)
 - [Debug](Debug)
