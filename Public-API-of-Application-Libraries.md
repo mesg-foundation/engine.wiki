@@ -4,7 +4,7 @@ Language specific habits **should** be respected but as long as the philosophy o
 
 ## Version 1.0
 
-### Example of implementation
+### Example of utilization
 
 #### JS
 ```js
