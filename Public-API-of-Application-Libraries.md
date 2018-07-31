@@ -23,7 +23,7 @@ const eventListener = app
   .execute('SERVICE_ID_2', 'TASK_KEY_1')
 
 // Later
-eventListener.stop()
+eventListener.close()
 app.close()
 ```
 
@@ -51,7 +51,7 @@ eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVEN
 	}
 })
 .Execute("SERVICE_ID_2", "TASK_KEY_1")
-defer eventListener.Stop()
+defer eventListener.Close()
 defer app.Close()
 ```
 
@@ -102,7 +102,7 @@ interface Application {
   // Result's Conditions to configure the Emitter
   whenResult(service string, conditions ResultCondition) Emitter<Result>
 
-  // Stop all created Emitters and close any connection to MESG Core
+  // Close all created Emitters and any connection to MESG Core
   close()
 }
 
@@ -128,7 +128,7 @@ interface Executor {
 
 // Returns by execute function
 interface Listener {
-  // Stop the associated Emitter and thus stop future task's execution
-  stop()
+  // Close the associated Emitter and thus stop future task's execution
+  close()
 }
 ```
