@@ -50,8 +50,9 @@ interface Application {
   whenResult(service string, conditions ResultCondition) Emitter<Result>
 }
 
-// Returns by whenXXXX functions, Emitter allows custom filtering and data manipulation
-// It also allows to specify the task to execute thanks to the Executor's implementation
+// Returns by whenXXXX functions, Emitter allows custom filtering
+// and data manipulation. It also allows to specify the task to execute
+// thanks to the Executor's implementation
 interface Emitter<T> implements Executor {
   // Filters out the event/result if the callback function returns false
   // Filter can be chain with other Filter functions but only one map function
@@ -64,7 +65,8 @@ interface Emitter<T> implements Executor {
 
 // Returns by whenXXXX, filter and map functions.
 interface Executor {
-  // Specify the task to execute by passing as parameters the service's ID and the task's key
+  // Specify the task to execute by passing as parameters the service's ID
+  // and the task's key
   execute(service string, task string) Listener
 }
 
