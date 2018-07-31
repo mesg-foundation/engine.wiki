@@ -1,9 +1,9 @@
-## Developing Libraries
+# Developing Libraries
 
 - [Public API of Application Libraries](Public-API-of-Application-Libraries)
 - [Public API of Service Libraries](Public-API-of-Service-Libraries)
 
-## Developing the Core
+# Developing the Core
 - [Guidelines](https://github.com/golang/go/wiki/CodeReviewComments)
 - [Build from sources](Build-from-sources)
 - [Test](Test)
@@ -11,4 +11,4 @@
 - [Test pull request](https://github.com/TeamPorcupine/ProjectPorcupine/wiki/How-to-Test-a-Pull-Request)
 - [Release process](Release-process)
 
-## [JOBS](Jobs)
+# [JOBS](Jobs)
