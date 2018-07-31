@@ -23,7 +23,8 @@ const eventListener = app
   .execute('SERVICE_ID_2', 'TASK_KEY_1')
 
 // Later
-eventListener.close()
+eventListener.stop()
+app.close()
 ```
 
 #### Go
@@ -50,7 +51,8 @@ eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVEN
 	}
 })
 .Execute("SERVICE_ID_2", "TASK_KEY_1")
-defer eventListener.Close()
+defer eventListener.Stop()
+defer app.Close()
 ```
 
 ### Definition
@@ -92,20 +94,23 @@ interface Application {
   // and return the initialized Application
   constructor(options Option) Application
 
-  // Creates a Event's Emitter based on a mandatory Service ID and optional
+  // Create a Event's Emitter based on a mandatory Service ID and optional
   // Event's Conditions to configure the Emitter
   whenEvent(service string, conditions EventCondition) Emitter<Event>
 
-  // Creates a Result's Emitter based on a mandatory Service ID and optional
+  // Create a Result's Emitter based on a mandatory Service ID and optional
   // Result's Conditions to configure the Emitter
   whenResult(service string, conditions ResultCondition) Emitter<Result>
+
+  // Stop all created Emitters and close any connection to MESG Core
+  close()
 }
 
 // Returns by whenXXXX functions, Emitter allows custom filtering
 // and data manipulation. It also allows to specify the task to execute
 // thanks to the Executor's implementation
 interface Emitter<T> implements Executor {
-  // Filters out the event/result if the callback function returns false
+  // Filter out the event/result if the callback function returns false
   // Filter can be chain with other Filter functions but only one map function
   filter(callback func(T) bool) Emitter<T>
 
