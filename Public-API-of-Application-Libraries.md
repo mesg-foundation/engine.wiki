@@ -1,0 +1,76 @@
+The following code is a language agnostic API that MESG Application Libraries should respect as much as possible.
+
+Language specific habits **should** be respected but as long as the philosophy of this API stay the same.
+
+**Version 1.0**
+```go
+// Option for the constructor of the Application
+type Option {
+  endpoint string // Endpoint of MESG Core
+}
+
+// Event's conditions to use with the WhenEvent function
+type EventCondition {
+  key string  // Event's key to listen from
+  data JSON   // Data that should match the event's data
+}
+
+// Represents an Event with its Key and Data
+type Event {
+  key string  // Event's key
+  data JSON   // Event's data
+}
+
+// Result's conditions to use with the WhenResult function
+type ResultCondition {
+  task string   // Key of a task to listen from
+  output string // Key of the output of a task to listen from
+  data JSON     // Data that should match the output's data
+}
+
+type Result {
+  task string   // Task's key of the result
+  output string // Output's key of the result
+  data JSON     // Result's data
+}
+
+// Contains the common functions to interact with MESG Core
+interface Application {
+  // Constructor function of Application
+  // This function accepts options to configure the application as parameters
+  // and return the initialized Application
+  constructor(options Option) Application
+
+  // Creates a Event's Emitter based on a mandatory Service ID and optional
+  // Event's Conditions to configure the Emitter
+  whenEvent(service string, conditions EventCondition) Emitter<Event>
+
+  // Creates a Result's Emitter based on a mandatory Service ID and optional
+  // Result's Conditions to configure the Emitter
+  whenResult(service string, conditions ResultCondition) Emitter<Result>
+}
+
+// Returns by whenXXXX functions, Emitter allows custom filtering and data manipulation
+// It also allows to specify the task to execute thanks to the Executor's implementation
+interface Emitter<T> implements Executor {
+  // Filters out the event/result if the callback function returns false
+  // Filter can be chain with other Filter functions but only one map function
+  filter(callback func(T) bool) Emitter<T>
+
+  // Map's callback transforms Event/Result into any JSON data
+  // Can be use only once
+  map(callback func(T) JSON) Executor
+}
+
+// Returns by whenXXXX, filter and map functions.
+interface Executor {
+  // Specify the task to execute by passing as parameters the service's ID and the task's key
+  execute(service string, task string) Listener
+}
+
+// Returns by execute function
+interface Listener {
+  // Stop the associated Emitter and thus stop future task's execution
+  stop()
+}
+```
