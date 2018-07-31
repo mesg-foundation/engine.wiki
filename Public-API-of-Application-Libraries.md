@@ -2,7 +2,58 @@ The following code is a language agnostic API that MESG Application Libraries sh
 
 Language specific habits **should** be respected but as long as the philosophy of this API stay the same.
 
-**Version 1.0**
+## Version 1.0
+
+### Example of implementation
+
+#### JS
+```js
+const app = require('mesg-application')({
+  endpoint: 'localhost:50052'
+})
+const eventListener = app
+  .whenEvent('SERVICE_ID_1', {
+    key: 'EVENT_KEY_1'
+  })
+  .filter(event => event.data.foo === 'bar')
+  .map(event => ({
+    foo: event.foo + 'bar',
+    bar: 42
+  }))
+  .execute('SERVICE_ID_2', 'TASK_KEY_1')
+
+// Later
+eventListener.close()
+```
+
+#### Go
+
+```go
+import (
+	mesg "mesg-foundation/go-application"
+)
+
+app, err := mesg.New(mesg.EndpointOption("localhost:3737"))
+
+eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVENT_KEY_1"))
+.Filter(func(event *mesg.Event) bool {
+	var eventData EventData
+	event.Data(&eventData)
+	return eventData.Foo == "bar"
+})
+.Map(func(event *mesg.Event) interface{} {
+	var eventData EventData
+	event.Data(&eventData)
+	return &TaskData{
+		Foo: eventData.Foo + "bar",
+		Bar: 42
+	}
+})
+.Execute("SERVICE_ID_2", "TASK_KEY_1")
+defer eventListener.Close()
+```
+
+### Definition
 ```go
 // Option for the constructor of the Application
 type Option {
