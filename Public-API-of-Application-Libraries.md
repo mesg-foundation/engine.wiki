@@ -6,6 +6,14 @@ Language specific habits **should** be respected but as long as the philosophy o
 
 ### Definition
 ```go
+
+// Explicit simple type for increase readability
+type EventKey string
+type TaskKey string
+type OutputKey string
+type Data Any
+type ServiceID string
+
 // Option for the constructor of the Application
 type Option {
   endpoint string // Endpoint of MESG Core
@@ -13,27 +21,27 @@ type Option {
 
 // Event's conditions to use with the WhenEvent function
 type EventCondition {
-  key string  // Event's key to listen from
-  data JSON   // Data that should match the event's data
+  key   EventKey  // Event's key to listen from
+  data  Data      // Data that should match the event's data
 }
 
 // Represents an Event with its Key and Data
 type Event {
-  key string  // Event's key
-  data JSON   // Event's data
+  key   EventKey  // Event's key
+  data  Data      // Event's data
 }
 
 // Result's conditions to use with the WhenResult function
 type ResultCondition {
-  task string   // Key of a task to listen from
-  output string // Key of the output of a task to listen from
-  data JSON     // Data that should match the output's data
+  task    TaskKey   // Key of a task to listen from
+  output  OutputKey // Key of the output of a task to listen from
+  data    Data      // Data that should match the output's data
 }
 
 type Result {
-  task string   // Task's key of the result
-  output string // Output's key of the result
-  data JSON     // Result's data
+  task    TaskKey   // Task's key of the result
+  output  OutputKey // Output's key of the result
+  data    Data      // Result's data
 }
 
 // Contains the common functions to interact with MESG Core
@@ -45,11 +53,11 @@ interface Application {
 
   // Create a Event's Emitter based on a mandatory Service ID and optional
   // Event's Conditions to configure the Emitter
-  whenEvent(service string, conditions EventCondition) Emitter<Event>
+  whenEvent(service ServiceID, conditions EventCondition) Emitter<Event>
 
   // Create a Result's Emitter based on a mandatory Service ID and optional
   // Result's Conditions to configure the Emitter
-  whenResult(service string, conditions ResultCondition) Emitter<Result>
+  whenResult(service ServiceID, conditions ResultCondition) Emitter<Result>
 
   // Close all created Emitters and any connection to MESG Core
   close()
@@ -63,16 +71,16 @@ interface Emitter<T> implements Executor {
   // Filter can be chain with other Filter functions but only one map function
   filter(callback func(T) bool) Emitter<T>
 
-  // Map's callback transforms Event/Result into any JSON data
+  // Map's callback transforms Event/Result into any data
   // Can be use only once
-  map(callback func(T) JSON) Executor
+  map(callback func(T) Data) Executor
 }
 
 // Returns by whenXXXX, filter and map functions.
 interface Executor {
   // Specify the task to execute by passing as parameters the service's ID
   // and the task's key
-  execute(service string, task string) Listener
+  execute(service ServiceID, task TaskKey) Listener
 }
 
 // Returns by execute function
@@ -134,7 +142,7 @@ func main() {
       return eventData.Bar == "foo"
     })
     // Maximum only one map function can be use
-    .Map(func(event *mesg.Event) interface{} {
+    .Map(func(event *mesg.Event) mesg.Data {
       var eventData EventData
       event.Data(&eventData)
       return &TaskData{
