@@ -118,33 +118,35 @@ import (
 	mesg "mesg-foundation/go-application"
 )
 
-app, err := mesg.New(mesg.EndpointOption("localhost:3737"))
+func main() {
+  app, err := mesg.New(mesg.EndpointOption("localhost:3737"))
 
-eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVENT_KEY_1"))
-.Filter(func(event *mesg.Event) bool {
-	var eventData EventData
-	event.Data(&eventData)
-	return eventData.Foo == "bar"
-})
-// Filter functions can be chained indefinitely
-.Filter(func(event *mesg.Event) bool {
-	var eventData EventData
-	event.Data(&eventData)
-	return eventData.Bar == "foo"
-})
-// Maximum only one map function can be use
-.Map(func(event *mesg.Event) interface{} {
-	var eventData EventData
-	event.Data(&eventData)
-	return &TaskData{
-		Foo: eventData.Foo + "bar",
-		Bar: 42
-	}
-})
-.Execute("SERVICE_ID_2", "TASK_KEY_1")
-defer eventListener.Close()
-defer app.Close()
+  eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVENT_KEY_1"))
+    .Filter(func(event *mesg.Event) bool {
+      var eventData EventData
+      event.Data(&eventData)
+      return eventData.Foo == "bar"
+    })
+    // Filter functions can be chained indefinitely
+    .Filter(func(event *mesg.Event) bool {
+      var eventData EventData
+      event.Data(&eventData)
+      return eventData.Bar == "foo"
+    })
+    // Maximum only one map function can be use
+    .Map(func(event *mesg.Event) interface{} {
+      var eventData EventData
+      event.Data(&eventData)
+      return &TaskData{
+        Foo: eventData.Foo + "bar",
+        Bar: 42
+      }
+    })
+    .Execute("SERVICE_ID_2", "TASK_KEY_1")
+  defer eventListener.Close()
+  defer app.Close()
 
-// Smallest use
-app.WhenEvent("SERVICE_ID_1").Execute("SERVICE_ID_2", "TASK_KEY_1")
+  // Smallest use
+  app.WhenEvent("SERVICE_ID_1").Execute("SERVICE_ID_2", "TASK_KEY_1")
+}
 ```
