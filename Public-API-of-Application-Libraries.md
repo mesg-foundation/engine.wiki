@@ -4,73 +4,6 @@ Language specific habits **should** be respected but as long as the philosophy o
 
 ## Version 1.0
 
-### Example of implementation
-
-#### JS
-```js
-const app = require('mesg-application')({
-  endpoint: 'localhost:50052'
-})
-const eventListener = app
-  .whenEvent('SERVICE_ID_1', {
-    key: 'EVENT_KEY_1'
-  })
-  .filter(event => event.data.foo === 'bar')
-  // Filter functions can be chained indefinitely
-  .filter(event => event.data.bar === 'foo')
-  // Maximum only one map function can be use
-  .map(event => ({
-    foo: event.foo + 'bar',
-    bar: 42
-  }))
-  .execute('SERVICE_ID_2', 'TASK_KEY_1')
-
-// Later
-eventListener.close()
-app.close()
-
-// Smallest use:
-app.whenEvent('SERVICE_ID_1').execute('SERVICE_ID_2', 'TASK_KEY_1')
-```
-
-#### Go
-
-```go
-import (
-	mesg "mesg-foundation/go-application"
-)
-
-app, err := mesg.New(mesg.EndpointOption("localhost:3737"))
-
-eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVENT_KEY_1"))
-.Filter(func(event *mesg.Event) bool {
-	var eventData EventData
-	event.Data(&eventData)
-	return eventData.Foo == "bar"
-})
-// Filter functions can be chained indefinitely
-.Filter(func(event *mesg.Event) bool {
-	var eventData EventData
-	event.Data(&eventData)
-	return eventData.Bar == "foo"
-})
-// Maximum only one map function can be use
-.Map(func(event *mesg.Event) interface{} {
-	var eventData EventData
-	event.Data(&eventData)
-	return &TaskData{
-		Foo: eventData.Foo + "bar",
-		Bar: 42
-	}
-})
-.Execute("SERVICE_ID_2", "TASK_KEY_1")
-defer eventListener.Close()
-defer app.Close()
-
-// Smallest use
-app.WhenEvent("SERVICE_ID_1").Execute("SERVICE_ID_2", "TASK_KEY_1")
-```
-
 ### Definition
 ```go
 // Option for the constructor of the Application
@@ -147,4 +80,71 @@ interface Listener {
   // Close the associated Emitter and thus stop future task's execution
   close()
 }
+```
+
+### Example of implementation
+
+#### JS
+```js
+const app = require('mesg-application')({
+  endpoint: 'localhost:50052'
+})
+const eventListener = app
+  .whenEvent('SERVICE_ID_1', {
+    key: 'EVENT_KEY_1'
+  })
+  .filter(event => event.data.foo === 'bar')
+  // Filter functions can be chained indefinitely
+  .filter(event => event.data.bar === 'foo')
+  // Maximum only one map function can be use
+  .map(event => ({
+    foo: event.foo + 'bar',
+    bar: 42
+  }))
+  .execute('SERVICE_ID_2', 'TASK_KEY_1')
+
+// Later
+eventListener.close()
+app.close()
+
+// Smallest use:
+app.whenEvent('SERVICE_ID_1').execute('SERVICE_ID_2', 'TASK_KEY_1')
+```
+
+#### Go
+
+```go
+import (
+	mesg "mesg-foundation/go-application"
+)
+
+app, err := mesg.New(mesg.EndpointOption("localhost:3737"))
+
+eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVENT_KEY_1"))
+.Filter(func(event *mesg.Event) bool {
+	var eventData EventData
+	event.Data(&eventData)
+	return eventData.Foo == "bar"
+})
+// Filter functions can be chained indefinitely
+.Filter(func(event *mesg.Event) bool {
+	var eventData EventData
+	event.Data(&eventData)
+	return eventData.Bar == "foo"
+})
+// Maximum only one map function can be use
+.Map(func(event *mesg.Event) interface{} {
+	var eventData EventData
+	event.Data(&eventData)
+	return &TaskData{
+		Foo: eventData.Foo + "bar",
+		Bar: 42
+	}
+})
+.Execute("SERVICE_ID_2", "TASK_KEY_1")
+defer eventListener.Close()
+defer app.Close()
+
+// Smallest use
+app.WhenEvent("SERVICE_ID_1").Execute("SERVICE_ID_2", "TASK_KEY_1")
 ```
