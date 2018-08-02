@@ -11,7 +11,7 @@ Language specific habits **should** be respected but as long as the philosophy o
 type EventKey string
 type TaskKey string
 type OutputKey string
-type Data map<string, Any>
+type Data Map<string, Any>
 type ServiceID string
 
 // Option for the constructor of the Application
@@ -92,7 +92,44 @@ interface Listener {
 
 ### Example of implementation
 
-#### JS
+#### TypeScript
+
+```typescript
+import { Application, Event } from "mesg-application"
+
+const app = new Application({
+  endpoint: 'localhost:50052'
+})
+const eventListener = app
+  .whenEvent('SERVICE_ID_1', {
+    key: 'EVENT_KEY_1'
+  })
+  .filter(function (event: Event): boolean {
+    return event.data.foo === 'bar'
+  })
+  // Filter functions can be chained indefinitely
+  .filter(function (event: Event): boolean {
+    return event.data.bar === 'foo'
+  })
+  // Maximum only one map function can be use
+  .map(function (event: Event): Map<string, Any> {
+    return {
+      foo: event.foo + 'bar',
+      bar: 42
+    }
+  })
+  .execute('SERVICE_ID_2', 'TASK_KEY_1')
+
+// Later
+eventListener.close()
+app.close()
+
+// Smallest use:
+app.whenEvent('SERVICE_ID_1').execute('SERVICE_ID_2', 'TASK_KEY_1')
+```
+
+#### JavaScript
+
 ```js
 const app = require('mesg-application')({
   endpoint: 'localhost:50052'
