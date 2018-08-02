@@ -113,10 +113,10 @@ const eventListener = app
   })
   // Maximum only one map function can be use
   .map(function (event: Event): Map<string, Any> {
-    return {
-      foo: event.foo + 'bar',
-      bar: 42
-    }
+    return Map[
+      ['foo', event.foo + 'bar'],
+      ['bar', 42]
+    ]
   })
   .execute('SERVICE_ID_2', 'TASK_KEY_1')
 
