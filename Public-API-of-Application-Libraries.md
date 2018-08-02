@@ -16,6 +16,9 @@ const eventListener = app
     key: 'EVENT_KEY_1'
   })
   .filter(event => event.data.foo === 'bar')
+  // Filter functions can be chained indefinitely
+  .filter(event => event.data.bar === 'foo')
+  // Maximum only one map function can be use
   .map(event => ({
     foo: event.foo + 'bar',
     bar: 42
@@ -25,6 +28,9 @@ const eventListener = app
 // Later
 eventListener.close()
 app.close()
+
+// Smallest use:
+app.whenEvent('SERVICE_ID_1').execute('SERVICE_ID_2', 'TASK_KEY_1')
 ```
 
 #### Go
@@ -42,6 +48,13 @@ eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVEN
 	event.Data(&eventData)
 	return eventData.Foo == "bar"
 })
+// Filter functions can be chained indefinitely
+.Filter(func(event *mesg.Event) bool {
+	var eventData EventData
+	event.Data(&eventData)
+	return eventData.Bar == "foo"
+})
+// Maximum only one map function can be use
 .Map(func(event *mesg.Event) interface{} {
 	var eventData EventData
 	event.Data(&eventData)
@@ -53,6 +66,9 @@ eventListener, err := app.WhenEvent("SERVICE_ID_1", mesg.KeyEventCondition("EVEN
 .Execute("SERVICE_ID_2", "TASK_KEY_1")
 defer eventListener.Close()
 defer app.Close()
+
+// Smallest use
+app.WhenEvent("SERVICE_ID_1").Execute("SERVICE_ID_2", "TASK_KEY_1")
 ```
 
 ### Definition
