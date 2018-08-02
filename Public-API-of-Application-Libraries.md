@@ -11,7 +11,7 @@ Language specific habits **should** be respected but as long as the philosophy o
 type EventKey string
 type TaskKey string
 type OutputKey string
-type Data Any
+type Data map<string, Any>
 type ServiceID string
 
 // Option for the constructor of the Application
