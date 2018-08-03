@@ -11,7 +11,7 @@ Language specific habits **should** be respected but as long as the philosophy o
 type EventKey string
 type TaskKey string
 type OutputKey string
-type Data Map<string, Any>
+type Data [key:string]:Any
 type ServiceID string
 
 // Option for the constructor of the Application
@@ -95,7 +95,7 @@ interface Listener {
 #### TypeScript
 
 ```typescript
-import { Application, Event } from "mesg-application"
+import { Application, Event, Data } from "mesg-application"
 
 const app = new Application({
   endpoint: 'localhost:50052'
@@ -112,11 +112,11 @@ const eventListener = app
     return event.data.bar === 'foo'
   })
   // Maximum only one map function can be use
-  .map(function (event: Event): Map<string, Any> {
-    return Map[
-      ['foo', event.foo + 'bar'],
-      ['bar', 42]
-    ]
+  .map(function (event: Event): Data {
+    return {
+      'foo': event.foo + 'bar',
+      'bar': 42
+    }
   })
   .execute('SERVICE_ID_2', 'TASK_KEY_1')
 
@@ -160,7 +160,7 @@ app.whenEvent('SERVICE_ID_1').execute('SERVICE_ID_2', 'TASK_KEY_1')
 
 ```go
 import (
-	mesg "mesg-foundation/go-application"
+  mesg "mesg-foundation/go-application"
 )
 
 func main() {
