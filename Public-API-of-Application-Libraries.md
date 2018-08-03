@@ -49,7 +49,7 @@ interface Application {
   // Constructor function of Application
   // This function accepts options to configure the application as parameters
   // and return the initialized Application
-  constructor(options Option) Application
+  constructor(options Option)
 
   // Create a Event's Emitter based on a mandatory Service ID and optional
   // Event's Conditions to configure the Emitter
