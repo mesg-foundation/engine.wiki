@@ -17,81 +17,32 @@ TO DO
 import { Service, Task, Execution, Output, Taskable, TaskKey } from "mesg-service"
 
 function main() {
+  // Init the service
   const service = new Service()
 
+  // Register task
+  service.task('__TASK_KEY_1__', function (inputs: [key:string]Any, outputs [key:string]:Output, execution: Execution) {
+    outputs.__OUTPUT_KEY__(__OUTPUT_DATA__)
+  })
+  service.task('__TASK_KEY_2__', ({ bar }, { success }) => success({'foo': bar + 'foo'}))
+
+  // Start to listen task's executions
+  service.listen()
+
+  // Listen also accept an Object of tasks
+  service.listen({
+    '__TASK_KEY_1__': function (inputs: [key:string]Any, outputs [key:string]:Output, execution: Execution) {
+      outputs.__OUTPUT_KEY__(__OUTPUT_DATA__)
+    },
+    '__TASK_KEY_2__': ({ bar }, { success }) => success({'foo': bar + 'foo'})
+  })
+
+  // Emit an event
   service.emit(__EVENT_KEY__, __EVENT_DATA__)
 
-  const taskB = new Task('__TASK_KEY__', function (execution: Execution): Output {
-    return new Output(__OUTPUT_KEY__, __OUTPUT_DATA__)
-  })
-
-  service.listen(
-    taskB,
-    new TaskA()
-  )
-  //OR
-  service.listen('__TASK_KEY__', function (execution: Execution): Output {
-    return new Output(__OUTPUT_KEY__, __OUTPUT_DATA__)
-  })
-  service.listen(taskB)
-  service.listen(new TaskA())
-
-  // Later
+  // Close all connection to Core
   service.close()
 }
-
-class TaskA implements Taskable {
-  key(): TaskKey {
-    return "__TASK_KEY__"
-  }
-  execute(execution: Execution): Output {
-    return new Output("__OUTPUT_KEY__", {
-      bar: execution.data.foo + "bar",
-    })
-  }
-}
-```
-
-#### JavaScript
-
-```js
-const mesg = require('mesg-service')
-const service = new mesg.Service()
-
-service.emit(__EVENT_KEY__, __EVENT_DATA__)
-
-service.listen({
-  // v1
-  __TASK_1_KEY__: function (inputs, outputs) {
-    return outputs.__OUTPUT_KEY__(__OUTPUT_DATA__)
-  },
-  // v2
-  __TASK_2_KEY__: function (inputs) {
-    return {
-      key: __OUTPUT_KEY__
-      data: __OUTPUT_DATA__
-    }
-  },
-  // v3
-  __TASK_2_KEY__: function (inputs) {
-    return new mesg.Output(__OUTPUT_KEY__, __OUTPUT_DATA__)
-  }
-})
-
-  // v4
-service.listen(
-  new mesg.Task(__TASK_2_KEY__, function (inputs) {
-    return new mesg.Output(__OUTPUT_KEY__, __OUTPUT_DATA__)
-  })
-)
-
-// v5
-service.listen(__TASK_2_KEY__, function (inputs) {
-  return new mesg.Output(__OUTPUT_KEY__, __OUTPUT_DATA__)
-})
-
-// Later
-service.close()
 ```
 
 #### Go
@@ -102,12 +53,11 @@ import (
 )
 
 func main() {
+  // Init the service
   service, err := mesg.New()
-  defer service.Close()
 
-  err := service.Emit("__EVENT_KEY__", &eventData{ Foo: "Bar" })
-
-  taskB := mesg.NewTask("__TASK_KEY_1__", func(execution *mesg.Execution) (outputKey mesg.OutputKey, outputData mesg.OutputData) {
+  // Register task
+  err := service.Task("__TASK_KEY_1__", func(execution *mesg.Execution) (outputKey mesg.OutputKey, outputData mesg.OutputData) {
     var inputData InputData
     execution.Data(&inputData)
     return "__OUTPUT_KEY__", &OutputData{
@@ -115,23 +65,13 @@ func main() {
     }
   })
 
-  err := service.Listen(
-    taskB
-    new(TaskA), //TaskA struct implements the Taskable interface. See below.
-  )
-}
+  // Start to listen task's executions
+  err := service.Listen()
 
-type TaskA struct {}
+  // Emit an event
+  err := service.Emit("__EVENT_KEY__", &eventData{ Foo: "Bar" })
 
-func (t *TaskA) Key() mesg.TaskKey {
-  return "__TASK_KEY__"
-}
-
-func (t *TaskA) Execute(execution *mesg.Execution) (outputKey mesg.OutputKey, outputData mesg.OutputData) {
-  var inputData InputData
-  execution.Data(&inputData)
-  return "__OUTPUT_KEY__", &OutputData{
-    Bar: execution.Foo + "bar",
-  }
+// Close all connection to Core
+  service.Close()
 }
 ```
