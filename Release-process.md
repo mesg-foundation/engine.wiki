@@ -6,4 +6,4 @@
 - Tag the `master` with the new version in the `CHANGELOG.md` file
 - When the new binaries are uploaded to GitHub, update the release with the Changelog of this version
 
-Query to find all latest Pull Requests to build the changelog: `is:pr is:closed merged:2018-10-05..2018-11-03 base:dev`
+Query to find all latest Pull Requests to build the changelog: `is:pr is:closed merged:2018-10-05..2018-11-03 base:dev` or use [github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator).
