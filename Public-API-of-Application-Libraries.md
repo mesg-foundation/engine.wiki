@@ -1,3 +1,6 @@
+# DEPRECATED
+
+
 The following code is a language agnostic API that MESG Application Libraries should respect as much as possible.
 
 Language specific habits **should** be respected but as long as the philosophy of this API stay the same.
