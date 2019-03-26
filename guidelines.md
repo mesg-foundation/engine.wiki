@@ -16,6 +16,7 @@
     - [Token participation](./employees/incentives/token)
   - [Expenses](./employees/expenses)
     - [Trips](./employees/expenses/trips)
+    - [Courses](./employees/expenses/courses)
     - [Other](./employees/expenses/other)
   - [Holiday](./employees/holiday)
   - [Organization](./employees/organization)
