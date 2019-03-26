@@ -78,6 +78,7 @@
       - [Twitter](./marketing/channels/social/twitter)
       - [Reddit](./marketing/channels/social/reddit)
       - [HackerNews](./marketing/channels/social/hackernews)
+    - [Newsletter](./marketing/channels/newsletter)
 - [Partner](./partner)
   - [Research](./partner/research)
   - [Discovery](./partner/discovery)
