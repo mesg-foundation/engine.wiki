@@ -1,1 +1,1 @@
-Moved to [Handbook](https://handbook.mesg.com/development).
+Moved to [Handbook](https://handbook.mesg.com).
