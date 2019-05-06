@@ -11,6 +11,7 @@ Welcome to the core wiki!
 - [Test](Test)
 - [Debug](Debug)
 - [Test pull request](https://github.com/TeamPorcupine/ProjectPorcupine/wiki/How-to-Test-a-Pull-Request)
-- [Release process](Release-process)
+
+## [Handbook](https://handbook.mesg.com/development)
 
 ## [JOBS](Jobs)
